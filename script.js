@@ -108,3 +108,16 @@ if (headline && !calm) {
 }
 
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// Phones are tall and narrow: show the WHOLE chart squeezed to fit, so the
+// line still climbs from low on the left to high on the right.
+(function () {
+  var chart = document.querySelector('.chart');
+  if (!chart) return;
+  function fit() {
+    chart.setAttribute('preserveAspectRatio',
+      window.innerWidth <= 760 ? 'none' : 'xMidYMax slice');
+  }
+  fit();
+  window.addEventListener('resize', fit);
+})();
