@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.theonepercent.tradingcircle",
+      "sha256_cert_fingerprints": ["33:30:86:A8:72:06:1E:DE:A4:7B:22:77:77:53:00:03:38:64:70:16:77:1A:C8:AA:68:85:06:0C:9E:65:38:E0"]
+    }
+  }
+]
