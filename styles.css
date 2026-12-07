@@ -185,7 +185,7 @@ section { padding: 96px max(20px, calc((100vw - var(--wrap)) / 2)); position: re
   animation: blink .9s steps(1) infinite;
 }
 @keyframes blink { 50% { opacity: 0; } }
-.lede { position: relative; text-shadow: 0 1px 12px #0B0B0E, 0 0 2px #0B0B0E; max-width: 600px; margin: 20px auto 32px; color: #D6CFC1; font-size: 18px; }
+.lede { position: relative; text-shadow: 0 1px 12px #0B0B0E, 0 0 2px #0B0B0E; max-width: 600px; margin: 20px auto 32px; color: #FFFFFF; font-size: 18px; }
 .actions { position: relative; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .fine { position: relative; margin: 18px 0 0; font-size: 13px; color: var(--muted); }
 
