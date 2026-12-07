@@ -3,21 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Download The 1% Trading Circle</title>
+<title>Download · The 1% Trading Circle</title>
 <meta name="robots" content="noindex">
-<!-- the1percenttradingcircle.com/download → the APK on Bunny CDN.
-     Change the address in BOTH places below if the file ever moves. -->
-<meta http-equiv="refresh" content="0; url=https://onepercent-apk.b-cdn.net/the1percent.apk">
-<script>location.replace('https://onepercent-apk.b-cdn.net/the1percent.apk');</script>
+<meta name="theme-color" content="#0B0B0E">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  :root { --bg: #0B0B0E; --card: #141418; --line: rgba(212,175,90,.22);
+          --gold: #D4AF5A; --gold2: #F0D58C; --text: #EDE7DA; --muted: #9C9586; }
+  * { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; display: grid; place-items: center;
-         background: #0B0B0E; color: #E8E2D4; font: 16px/1.5 system-ui, sans-serif;
-         text-align: center; padding: 16px; }
-  a { color: #D4AF5A; }
+         padding: 32px 16px; background: radial-gradient(ellipse at top, #2a2213 0%, var(--bg) 55%);
+         color: var(--text); font: 16px/1.55 Outfit, system-ui, sans-serif; text-align: center; }
+  main { width: 100%; max-width: 420px; }
+  .logo { width: 116px; height: 116px; border-radius: 50%;
+          box-shadow: 0 0 0 2px rgba(212,175,90,.7), 0 0 44px rgba(212,175,90,.3); }
+  h1 { font: 700 26px/1.2 'Chakra Petch', sans-serif; margin: 24px 0 8px; letter-spacing: .3px; }
+  h1 b { color: var(--gold); }
+  p.lead { color: var(--muted); margin: 0 0 26px; }
+  .spin { display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px;
+          border: 2px solid var(--line); border-top-color: var(--gold); border-radius: 50%;
+          animation: s 0.9s linear infinite; }
+  .done .spin { display: none; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  .btn { display: block; padding: 15px 20px; border-radius: 14px; font-weight: 600; text-decoration: none;
+         background: linear-gradient(135deg, var(--gold2), var(--gold) 55%, #A9843A); color: #1a1408;
+         box-shadow: 0 10px 30px rgba(212,175,90,.25); }
+  .tips { margin: 26px 0 0; padding: 18px 20px; text-align: left; background: var(--card);
+          border: 1px solid var(--line); border-radius: 16px; }
+  .tips h2 { font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: 2px; color: var(--gold); margin: 0 0 10px; }
+  .tips ol { margin: 0; padding-left: 20px; color: var(--text); }
+  .tips li { margin: 6px 0; }
+  .back { display: inline-block; margin-top: 22px; color: var(--muted); font-size: 14px; }
+  .back:hover, .back:focus { color: var(--gold); }
+  @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
 </style>
 </head>
 <body>
-  <p>Your download is starting…<br>
-  If it does not, <a href="https://onepercent-apk.b-cdn.net/the1percent.apk">tap here to download the app</a>.</p>
+<main id="page">
+  <img class="logo" src="/assets/icon-512.png" alt="The 1% Trading Circle" width="116" height="116">
+  <h1>The <b>1%</b> Trading Circle</h1>
+  <p class="lead" id="status"><span class="spin" aria-hidden="true"></span>Your download is starting…</p>
+
+  <!-- The APK on Bunny CDN. If it ever moves, change APK below. -->
+  <a class="btn" id="again" href="https://download.the1percenttradingcircle.com/the1percent.apk">Download the app</a>
+
+  <section class="tips" aria-label="How to install">
+    <h2>HOW TO INSTALL</h2>
+    <ol>
+      <li>Wait until the download finishes.</li>
+      <li>Open <b>the1percent.apk</b> from your notifications or Downloads.</li>
+      <li>If Android asks, allow installing apps from Chrome.</li>
+      <li>Tap <b>Install</b>, then open the app and sign up.</li>
+    </ol>
+  </section>
+
+  <a class="back" href="/">← Back to the website</a>
+</main>
+<script>
+  // Starts the download without leaving this page (a hidden frame), so the
+  // visitor keeps seeing the steps instead of a blank screen.
+  var APK = 'https://download.the1percenttradingcircle.com/the1percent.apk';
+  var frame = document.createElement('iframe');
+  frame.style.display = 'none';
+  frame.src = APK;
+  document.body.appendChild(frame);
+  setTimeout(function () {
+    document.getElementById('page').classList.add('done');
+    document.getElementById('status').lastChild.textContent =
+      'Your download has started. If it did not, tap the button below.';
+    document.getElementById('again').textContent = 'Download again';
+  }, 2500);
+</script>
 </body>
 </html>
