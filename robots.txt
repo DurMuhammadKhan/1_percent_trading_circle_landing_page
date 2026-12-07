@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.the1percenttradingcircle.com/sitemap.xml
